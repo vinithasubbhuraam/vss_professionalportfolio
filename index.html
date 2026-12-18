@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinitha Subbhuraam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2340;
+    --navy-deep:#081627;
+    --teal:#12A5A0;
+    --teal-deep:#0C7B77;
+    --sky:#3E7CD6;
+    --paper:#F5F7FA;
+    --panel:#FFFFFF;
+    --ink:#131C2B;
+    --ink-soft:#4B5563;
+    --rule:#DCE2EA;
+    --muted:#6B7688;
+    --coral:#E8734A;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--teal); color:#fff;}
+  a{color:inherit;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  img{max-width:100%; display:block;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .eyebrow::after{content:""; flex:1; height:1px; background:var(--rule);}
+
+  h1,h2,h3{font-family:'Newsreader', serif; font-weight:500; margin:0;}
+
+  .section-title{
+    font-family:'Newsreader', serif;
+    font-weight:600;
+    font-size:clamp(30px, 3.8vw, 42px);
+    color:var(--navy);
+    line-height:1.2;
+    margin:8px 0 28px;
+  }
+  .founder-band .section-title,
+  .innovations-band .section-title{color:#fff;}
+
+  /* ---------- Masthead ---------- */
+  header.masthead{
+    padding:22px 0 0;
+    background:var(--panel);
+    position:sticky; top:0; z-index:50;
+    border-bottom:1px solid var(--rule);
+    box-shadow:0 1px 0 rgba(14,35,64,0.03);
+  }
+  .masthead-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    flex-wrap:wrap; gap:10px; padding-bottom:14px;
+  }
+  .wordmark{
+    font-family:'Newsreader', serif; font-style:italic; font-weight:600;
+    font-size:clamp(22px, 3vw, 30px); color:var(--navy);
+  }
+  .masthead-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--teal-deep);
+    font-weight:500;
+  }
+  nav.mastnav{
+    max-width:var(--max); margin:0 auto; display:flex; gap:22px; flex-wrap:wrap;
+    padding:12px 32px 14px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    letter-spacing:0.05em; text-transform:uppercase;
+  }
+  nav.mastnav a{
+    text-decoration:none; color:var(--ink-soft); position:relative; padding-bottom:3px;
+  }
+  nav.mastnav a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:2px;
+    background:var(--teal); transition:width .25s ease;
+  }
+  nav.mastnav a:hover::after{width:100%;}
+  nav.mastnav a:hover{color:var(--navy);}
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  section{padding:64px 0;}
+
+  /* ---------- Hero statement band ---------- */
+  .hero-band{
+    background:linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:#fff;
+    padding:64px 0;
+  }
+  .hero-band .wrap{max-width:900px;}
+  .hero-band h2.lede{
+    font-size:clamp(30px, 4vw, 44px); font-weight:600; line-height:1.3; color:#fff;
+  }
+
+  /* ---------- About (image + bio) ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:280px 1fr; gap:56px; align-items:start;
+  }
+  .portrait-frame{
+    border:3px solid var(--teal);
+    padding:0; overflow:hidden; border-radius:6px;
+  }
+  .portrait-frame img{ width:100%; height:auto; }
+  .about-body p{color:var(--ink-soft); margin:0 0 14px; max-width:70ch;}
+  .about-body a{color:var(--teal-deep); text-decoration:underline; text-decoration-color:var(--rule);}
+  .about-body a:hover{text-decoration-color:var(--teal-deep);}
+
+  /* ---------- Stat band ---------- */
+  .stats{
+    background:var(--panel);
+    border-bottom:1px solid var(--rule);
+    padding:0;
+  }
+  .stats-grid{
+    display:grid; grid-template-columns:repeat(5, 1fr);
+    margin-top:0;
+  }
+  .stat{
+    padding:26px 18px;
+    border-right:1px solid var(--rule);
+    text-align:center;
+  }
+  .stat:last-child{border-right:none;}
+  .stat .n{
+    font-family:'Newsreader', serif; font-style:italic; font-weight:600;
+    font-size:22px; color:var(--teal-deep); display:block; margin-bottom:6px; line-height:1.2;
+  }
+  .stat .l{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.02em;
+    color:var(--muted); text-transform:uppercase; line-height:1.4;
+  }
+
+  /* ---------- Innovations ---------- */
+  .innov-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;
+  }
+  .innov-card{
+    background:var(--panel); border:1px solid var(--rule); border-top:4px solid var(--teal);
+    border-radius:6px; padding:26px 26px 22px;
+  }
+  .innov-card h3{font-size:20px; color:var(--navy); margin-bottom:10px; line-height:1.3;}
+  .innov-card p{color:var(--ink-soft); font-size:15px; margin:0 0 16px;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase;
+    letter-spacing:0.04em; background:#EAF6F5; color:var(--teal-deep);
+    padding:5px 10px; border-radius:20px; border:1px solid #CDEAE8;
+  }
+
+  /* ---------- Publications ---------- */
+  .pub-list{}
+  .pub{
+    display:grid; grid-template-columns:56px 1fr; gap:20px;
+    padding:26px 0; border-bottom:1px solid var(--rule);
+  }
+  .pub:first-child{border-top:1px solid var(--rule);}
+  .pub-num{font-family:'Newsreader', serif; font-style:italic; font-size:28px; color:var(--rule);}
+  .pub h3{font-size:20px; margin-bottom:8px; line-height:1.35; color:var(--navy);}
+  .pub p{color:var(--ink-soft); font-size:15px; margin:0 0 10px; max-width:68ch;}
+  .pub a{
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase;
+    letter-spacing:0.05em; text-decoration:none; color:var(--teal-deep);
+    border-bottom:1px solid transparent;
+  }
+  .pub a:hover{border-bottom-color:var(--teal-deep);}
+  .pub-all{
+    margin-top:8px; font-family:'IBM Plex Mono', monospace; font-size:13px;
+  }
+  .pub-all a{color:var(--sky); text-decoration:underline;}
+
+  /* ---------- Books ---------- */
+  .books-intro{color:var(--ink-soft); width:100%; margin:0 0 32px; font-size:15.5px;}
+  .shelf{
+    display:flex; gap:44px; align-items:flex-end; justify-content:center; padding-bottom:16px;
+    border-bottom:3px solid var(--navy); flex-wrap:wrap;
+  }
+  .book{width:200px; text-align:center; text-decoration:none; color:inherit;}
+  .book img{
+    width:100%; box-shadow:-6px 8px 0 var(--rule), 0 10px 24px rgba(14,35,64,0.18);
+    transition:transform .3s ease; border-radius:2px;
+  }
+  .book:nth-child(2) img{transform:rotate(-1.5deg);}
+  .book:nth-child(1) img{transform:rotate(1.2deg);}
+  .book:hover img{transform:translateY(-6px) rotate(0deg);}
+  .book .cap{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--teal-deep); margin-top:14px; text-transform:uppercase; letter-spacing:0.04em;}
+
+  /* ---------- Founder band ---------- */
+  .founder-band{
+    background:var(--navy-deep);
+    padding:64px 0;
+  }
+  .founder-band .eyebrow{color:#6FD1CC;}
+  .founder-band .eyebrow::after{background:#243450;}
+  .ventures{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .founder-band .venture{
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:6px;
+    padding:28px 28px 24px; text-decoration:none; color:#fff; display:block;
+    transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .founder-band .venture:hover{box-shadow:0 10px 24px rgba(0,0,0,0.25); transform:translateY(-2px); background:rgba(255,255,255,0.08);}
+  .founder-band .venture h3{font-size:22px; margin-bottom:10px; color:#fff;}
+  .founder-band .venture p{color:#B9C3D6; font-size:15px; margin:0 0 14px;}
+  .founder-band .venture .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--coral); margin-bottom:10px; display:block;
+  }
+  .founder-band .venture .go{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:0.05em; color:var(--teal);
+  }
+  .founder-band .courses{list-style:none; margin:14px 0 0; padding:0;}
+  .founder-band .courses li{padding:8px 0; border-top:1px solid rgba(255,255,255,0.12); display:flex; justify-content:space-between; font-size:14.5px;}
+  .founder-band .courses a{text-decoration:none; color:#fff;}
+  .founder-band .courses a:hover{color:var(--teal);}
+  .founder-band .courses span{font-family:'IBM Plex Mono', monospace; font-size:11px; color:#8291A8;}
+
+  /* ---------- Innovations band (dark) ---------- */
+  .innovations-band{
+    background:var(--navy-deep);
+    padding:64px 0;
+  }
+  .innovations-band .innov-card{
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-top:4px solid var(--teal);
+  }
+  .innovations-band .innov-card h3{color:#fff;}
+  .innovations-band .innov-card p{color:#B9C3D6;}
+  .innovations-band .chip{
+    background:rgba(18,165,160,0.15); color:#6FD1CC; border:1px solid rgba(111,209,204,0.3);
+  }
+
+  /* ---------- Speaking ---------- */
+  .speaking-topics{
+    display:flex; gap:10px; margin:0 0 28px; flex-wrap:wrap;
+  }
+  .video-frame{
+    position:relative; width:100%; padding-top:56.25%;
+    border-radius:8px; overflow:hidden; border:1px solid var(--rule);
+    box-shadow:0 14px 30px rgba(14,35,64,0.12);
+  }
+  .video-frame iframe{
+    position:absolute; top:0; left:0; width:100%; height:100%; border:0;
+  }
+
+  /* ---------- Footer / Correspondence ---------- */
+  footer{background:var(--navy-deep); color:#fff; padding:56px 0 28px; margin-top:0;}
+  footer .eyebrow{color:#6FD1CC;}
+  footer .eyebrow::after{background:#243450;}
+  footer h2{
+    font-size:clamp(20px,3vw,42px); font-weight:600; font-style:italic;
+    margin:16px 0 22px; max-width:none; white-space:nowrap; color:#fff;
+  }
+  .foot-links{
+    display:flex; flex-wrap:wrap; gap:26px;
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+    text-transform:uppercase; letter-spacing:0.05em; margin-bottom:36px;
+  }
+  .foot-links a{
+    text-decoration:none; color:#fff; border-bottom:1px solid #243450;
+    padding-bottom:3px; transition:border-color .2s ease, color .2s ease;
+  }
+  .foot-links a:hover{border-color:var(--teal); color:var(--teal);}
+  .colophon{
+    border-top:1px solid #243450; padding-top:20px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:#7C8AA3;
+  }
+
+  /* ---------- Perspectives ---------- */
+  .persp{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;}
+  .persp .eyebrow{margin-bottom:16px;}
+  .persp .pub{grid-template-columns:44px 1fr;}
+
+  @media (max-width:820px){
+    .about-grid{grid-template-columns:1fr; gap:28px;}
+    .portrait-frame{max-width:220px;}
+    .stats-grid{grid-template-columns:repeat(2, 1fr);}
+    .stat{border-bottom:1px solid var(--rule);}
+    .innov-grid{grid-template-columns:1fr;}
+    .persp{grid-template-columns:1fr; gap:32px;}
+    .ventures{grid-template-columns:1fr;}
+    .pub{grid-template-columns:36px 1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{transition:none; opacity:1; transform:none;}
+  }
+
+  :focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  /* ---------- Products & Case Studies (inside navy band) ---------- */
+  .innovations-band .sub-title{font-family:'Newsreader', serif; font-weight:600; font-size:28px; color:#fff; margin:56px 0 6px;}
+  .innovations-band .sub-note{color:#B9C3D6; font-size:15px; margin:0 0 18px; max-width:70ch;}
+  .prod-stage{font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; color:#F2A98C; margin-bottom:8px;}
+  .innovations-band .prod-role{font-size:14px; color:#B9C3D6; margin:0 0 14px;}
+  .innovations-band .prod-role b{color:#fff; font-weight:600;}
+  .prod-go{display:inline-block; margin-top:16px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:#6FD1CC; text-decoration:none; border-bottom:1px solid rgba(111,209,204,0.4);}
+  .prod-go:hover{color:#fff;}
+  .innovations-band details{background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-left:4px solid var(--teal); border-radius:6px; margin:14px 0;}
+  .innovations-band summary{cursor:pointer; padding:18px 22px; font-family:'Newsreader', serif; font-size:22px; font-weight:600; color:#fff;}
+  .innovations-band .cs{padding:0 22px 20px;}
+  .innovations-band .row{display:grid; grid-template-columns:190px 1fr; gap:6px 20px; padding:12px 0; border-top:1px solid rgba(255,255,255,0.12); color:#D5DCE8; font-size:15.5px;}
+  .innovations-band .row h4{margin:0; font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:#6FD1CC; font-weight:500; padding-top:3px;}
+  .innovations-band .row ul{margin:0; padding-left:18px;}
+  .innovations-band .row li{margin-bottom:6px;}
+  .innovations-band .pv{font-family:'IBM Plex Mono', monospace; font-size:11px; color:#F2A98C; text-transform:uppercase;}
+  .innovations-band a{color:#6FD1CC;}
+  .need{background:#FFF1C2; color:#6B4A00; padding:0 5px; border-radius:3px; font-weight:600;}
+  .innovations-band .row b.q{display:block;color:#fff;font-weight:600;margin:12px 0 2px;}
+  .innovations-band .row b.q:first-child{margin-top:0;}
+  .innovations-band .row p{margin:0 0 6px;}
+  .innovations-band .row h5{margin:14px 0 4px;font-family:'IBM Plex Mono', monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#F2A98C;font-weight:500;}
+  .innovations-band .row h5:first-child{margin-top:0;}
+  .conf{background:#DDEBFF;color:#123A6B;padding:0 5px;border-radius:3px;font-weight:600;}
+  @media (max-width:820px){ .innovations-band .row{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap masthead-top">
+    <div class="wordmark">Vinithasree Subbhuraam, PhD</div>
+    <div class="masthead-tag">Seasoned HealthTech Product Leader &amp; EdTech Entrepreneur</div>
+  </div>
+  <nav class="mastnav">
+    <a href="#about">About</a>
+    <a href="#innovations">Product Portfolio</a>
+    <a href="#research">Research</a>
+    <a href="#books">Books</a>
+    <a href="#perspectives">Perspectives</a>
+    <a href="#ventures">Founder</a>
+    <a href="#contact">Correspondence</a>
+  </nav>
+</header>
+
+<div class="hero-band reveal">
+  <div class="wrap">
+    <h2 class="lede">Building what's next in healthcare and education, at the intersection of AI and human impact</h2>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="wrap stats-grid reveal">
+    <div class="stat"><span class="n">20+</span><span class="l">Years in AI/ML</span></div>
+    <div class="stat"><span class="n">100+</span><span class="l">Peer-reviewed articles</span></div>
+    <div class="stat"><span class="n">2</span><span class="l">Books published</span></div>
+    <div class="stat"><span class="n">Top-ranked</span><span class="l">Among global CS researchers</span></div>
+    <div class="stat"><span class="n">Multi-time</span><span class="l">0-to-1 HealthTech venture builder</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="about-grid reveal">
+      <div class="portrait-frame">
+        <img src="Images/portrait.jpg" alt="Portrait of Dr. Vinithasree Subbhuraam">
+      </div>
+      <div class="about-body">
+        <p>Dr. Vinitha Subbhuraam is a visionary product leader in AI and digital transformation, with over 20 years of experience delivering high-impact AI/ML solutions and driving measurable business growth across various technology sectors. She is adept at leading go-to-market strategies, forging strategic partnerships with Fortune 500 companies and innovation hubs.</p>
+        <p>She is currently the Founder of AI First Innovations, a consultancy firm specializing in translating complex real-world challenges into innovative, revenue-generating solutions leveraging emerging technologies, including Generative and Agentic AI, to solve pressing business problems.</p>
+        <p>She is also the Founder of <a href="https://impactlabsacademy.com/" target="_blank" rel="noopener">IMPACT Labs Academy</a>, an EdTech venture that empowers the next generation with AI skills, critical thinking &amp; innovation skills, as well as a sense of purpose, through a learner-centered model customized for the age of AI.</p>
+        <p>She has a strong academic and research presence and has published over 100 peer-reviewed journal articles and two books on disruptive solutions for highly complex problems and the next big ideas directly impacting global healthcare. She is also the co-Editor-in-Chief for a leading Q1 journal in computer science – <a href="https://www.sciencedirect.com/journal/computer-methods-and-programs-in-biomedicine" target="_blank" rel="noopener">Computer Methods and Programs in Biomedicine</a>. She has been consistently listed among the top computer science researchers worldwide in the Research.com Global Rankings.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="innovations-band" id="innovations">
+  <div class="wrap">
+    <h2 class="section-title reveal">Selected Products</h2>
+    <div class="innov-grid reveal" id="prod-grid"></div>
+    <h3 class="sub-title" id="case-studies">Case Studies</h3>
+    <div id="prod-cs"></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="research">
+    <h2 class="section-title reveal">Selected Publications</h2>
+    <div class="pub-list reveal">
+      <div class="pub">
+        <div class="pub-num">01</div>
+        <div>
+          <h3>Automated risk prediction of post-stroke adverse mental outcomes using deep learning</h3>
+          <p>Deep learning applied to sequential clinical data predicts adverse psychological outcomes after stroke, enabling earlier intervention by integrating medical and behavioral health data.</p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/40428136/" target="_blank" rel="noopener">View on PubMed →</a>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="pub-num">02</div>
+        <div>
+          <h3>An introduction to the Cyrcadia Breast Monitor</h3>
+          <p>A non-invasive, non-radiogenic wearable that records thermodynamic metabolic data from breast tissue, offering a new approach to early cancer detection and personalized monitoring.</p>
+          <a href="https://www.sciencedirect.com/science/article/abs/pii/S0169260720315911?via%3Dihub" target="_blank" rel="noopener">View on ScienceDirect →</a>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="pub-num">03</div>
+        <div>
+          <h3>Nondimensional diabetes indices for accurate diagnosis of diabetic subjects</h3>
+          <p>Indices derived from modeling the glucose-insulin regulatory system distinguish normal, at-risk, and diabetic subjects — extended by CGMDI toward real-time, continuous diagnostics.</p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/37216717/" target="_blank" rel="noopener">View on PubMed →</a>
+        </div>
+      </div>
+      <div class="pub-all">Link to all publications: <a href="https://scholar.google.com/citations?user=YKcX4D0AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar →</a></div>
+    </div>
+  </section>
+
+  <section id="perspectives">
+    <h2 class="section-title reveal">Perspectives</h2>
+    <div class="persp reveal">
+      <div class="persp-col">
+        <div class="eyebrow">Articles</div>
+        <div class="pub-list">
+          <div class="pub">
+            <div class="pub-num">01</div>
+            <div>
+              <h3>Beyond Bias: Leveraging AI to Improve Cardiovascular Outcomes in Women</h3>
+              <p>A compelling case on how AI can dismantle decades of systemic inequality in women's CVD — across awareness, risk prediction, diagnostics, and treatment.</p>
+              <a href="https://mdisrupt.com/beyond-bias-leveraging-ai-to-improve-cardiovascular-outcomes-in-women/" target="_blank" rel="noopener">Read on mDisrupt →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="persp-col">
+        <div class="eyebrow">Invited Keynote Speaker, Panelist, Moderator</div>
+        <div class="speaking-topics">
+          <span class="chip">Digital Health</span>
+          <span class="chip">Human + AI</span>
+        </div>
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/Zk5xT2O4TJA" title="Vinithasree Subbhuraam — keynote" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="books">
+    <h2 class="section-title reveal">Books</h2>
+    <p class="books-intro reveal">Predictive analytics (PA) is a branch of advanced analytics that uses techniques such as statistics, modeling, data mining, and artificial intelligence to analyze past and current real-time data to gain fast and accurate insights into several aspects of healthcare. Several books, publications, and courses online and offline provide comprehensive coverage of the technical implementation side of AI. However, few books present the application-oriented side of using PA and artificial intelligence (AI) in healthcare. The applications of AI in healthcare are evolving at an unprecedented pace, reshaping how we approach disease prevention, diagnosis, treatment, and medical education. Volume 1 of this book introduces PA and AI in layman's terms so that the information is accessible and digestible to providers, patients, and medical students who are now recognizing this paradigm shift in healthcare and becoming active participants. Volume 1 presents applications and case studies in public health surveillance, women's health, telemedicine, and pervasive healthcare. Volume 2 dives deeper into cutting-edge advancements and more real-world applications of AI, including academic entrepreneurship, generative AI in medical education, digital transformation in complementary and alternative medicine, men's health, and precision medicine.</p>
+    <div class="shelf reveal">
+      <a class="book" href="https://iopscience.iop.org/book/edit/978-0-7503-2312-3" target="_blank" rel="noopener">
+        <img src="Images/book1.jpg" alt="Book cover — Volume 1">
+        <div class="cap">Volume 1 →</div>
+      </a>
+      <a class="book" href="https://iopscience.iop.org/book/mono/978-0-7503-2317-8" target="_blank" rel="noopener">
+        <img src="Images/book2.jpg" alt="Book cover — Volume 2">
+        <div class="cap">Volume 2 →</div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<div class="founder-band" id="ventures">
+  <div class="wrap">
+    <h2 class="section-title reveal">Founder</h2>
+    <div class="ventures reveal">
+      <a class="venture" href="https://aifirstinnovations.com/" target="_blank" rel="noopener">
+        <span class="tag">Consultancy</span>
+        <h3>AI First Innovations</h3>
+        <p>Translates complex real-world challenges into innovative, revenue-generating solutions — leveraging Generative and Agentic AI to solve pressing business problems.</p>
+        <span class="go">Visit aifirstinnovations.com →</span>
+      </a>
+      <a class="venture" href="https://impactlabsacademy.com/" target="_blank" rel="noopener">
+        <span class="tag">EdTech</span>
+        <h3>IMPACT Labs Academy</h3>
+        <p>Empowers the next generation with AI skills, critical thinking, and a sense of purpose through a learner-centered model built for the age of AI.</p>
+        <span class="go">Visit impactlabsacademy.com →</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Correspondence</span>
+    <h2>Let's talk research, ventures, or the next big idea</h2>
+    <div class="foot-links">
+      <a href="https://www.linkedin.com/in/vinithasree-subbhuraam/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://aifirstinnovations.com/" target="_blank" rel="noopener">AI First Innovations ↗</a>
+      <a href="https://impactlabsacademy.com/" target="_blank" rel="noopener">IMPACT Labs Academy ↗</a>
+      <a href="https://scholar.google.com/citations?user=YKcX4D0AAAAJ&hl=en" target="_blank" rel="noopener">All publications (Google Scholar) ↗</a>
+      <a href="mailto:vinitha.subbhuraam@gmail.com">Email ↗</a>
+    </div>
+    <div class="colophon">© 2026 Vinithasree Subbhuraam</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+<script>
+(function(){
+var N=function(t){return '<span class="need">[NEED FROM ME: '+t+']</span>'};
+var C=function(t){return '<span class="conf">[CONFIRM: '+t+']</span>'};
+var P=[
+{id:"cyrcadia",name:"Cyrcadia Breast Monitor",stage:"Clinical validation ongoing",
+vp:`A wearable that analyzes circadian rhythm alterations in skin-surface temperature over time to monitor breast health.`,
+chips:["500+ patients","2 sensor designs","$4M raised","5 clinical trials","The first wearable IoT for breast health monitoring"],
+problem:`Affordable, accessible, and comfortable breast health monitoring remains an unmet need, particularly for high-risk women and women with dense breasts, for whom conventional imaging can have limitations in detecting abnormalities. There is a need for complementary, non-invasive monitoring approaches that can support earlier identification of potential changes in breast tissue.`,
+solution:`A non-invasive, wearable breast health monitoring system that captures thermodynamic patterns of the breast skin surface over time and uses AI to analyze temperature time series for potential early indicators of tissue abnormalities. The IoT system comprises two biocompatible sensor patches (eight sensors each) and a data recorder, with Bluetooth-enabled data transfer to an iPad and a downstream predictive analytics pipeline. AI models were built using historical datasets and further assessed through clinical validation trials in the US and Asia-Pacific.`,
+role:`<p>Principal Data Scientist (2014–18), Director of Data Science (2019–21), and Board Member (2021–present). As an early employee of the startup, I worked across hardware, software, data science, regulatory, research, and clinical teams, contributing across the product lifecycle — from wearable design and clinical study execution to AI development, scientific dissemination, and regulatory preparation.</p> Key Responsibilities:
+<ul>
+<li>Advised on the design and technical specifications of the IoT wearable system</li>
+<li>Authored and reviewed Product Requirements Documents (PRDs) and Software Requirements Specifications (SRSs), translating product needs into technical requirements for the software team</li>
+<li>Prepared and reviewed IRB submission materials for clinical trials, including study protocols, informed consent forms, investigator credentials, and participant-facing documentation</li>
+<li>Designed and built a Salesforce-based clinical data collection platform</li>
+<li>Architected the data acquisition and processing pipeline; developed and validated advanced AI models to analyze complex circadian temperature time series and distinguish normal from potentially abnormal tissue patterns</li>
+<li>Contributed to the preparation of FDA pre-submission documentation</li>
+<li>Drafted scientific manuscripts communicating research methodology and findings</li>
+<li>Developed patient survey documents to gather user feedback and inform product improvements</li>
+</ul>`,
+dec:[["Challenge: Ensuring reliable, uninterrupted data capture during 24-hour wear.",`How I addressed it: Version 1 used loose, ECG-style sensors, and over a 24-hour wear period, it resulted in missing data, which undermined everything downstream. Partnered with sensor manufacturers (Flextronics and Jabil), researchers, and the executive team to redesign the wearable with sensors embedded in two biocompatible patches. We accepted greater manufacturing complexity in exchange for improved signal reliability, achieving near-100% data completeness.`],["Challenge: Accounting for differences in breast tissue density across Western and Asia-Pacific populations without compromising model accuracy",`How I addressed it: Designed and developed population-specific AI models for Asia-Pacific rather than deploying a single global model, prioritizing model validity across the populations being evaluated over pipeline simplicity.`],["Challenge: Aligning product development and clinical validation with regulatory expectations, scientific evidence, and commercial viability.",`How I addressed it: Worked closely with internal legal, FDA-facing teams, and statisticians to incorporate regulatory guidance, clinical trial design considerations (including sample sizes), scientific feedback, and investor expectations into early product decisions. Used these inputs to shape the clinical validation strategy and guide product direction.`]],
+results:[`Deployed across 500+ patients, with at least two sensor design iterations and multiple software releases.`,`Improved predictive accuracy by 10% through enhancements to the AI modeling framework.`,`Contributed to securing $4M in venture funding by presenting product and technology strategy to investors and physicians.`,`Established strategic partnerships with Microsoft, Cisco, Flextronics, Jabil, and MobileNow.`,`Supported clinical validation across global hospitals, including OSU, El Camino, CUHK, and Shanghai No. 6 Hospital.`,`Earned international recognition, including the 2016 Edison Awards Gold, 2017 Clio Health Grand Award, and 2017 Cannes Lions Silver Glass and Bronze Innovation awards.`,`Featured in <i>The Detected Movie</i>, a documentary funded by Cisco and produced by Emmy Award-winning Ironbound Films<.`,`Contributed to peer-reviewed research published in <i>Computer Methods and Programs in Biomedicine</i>`,
+`2016 Edison Awards (Gold): Health and Wellness — Wearable and Sensors category, and 2017 Clio Health Awards (Grand Award).`]},
+
+{id:"menocheck",name:"MenoCheck",stage:"Launched, FDA-authorized (De Novo)",
+vp:`A blood test, paired with a clinic reporting app, that helps physicians assess where a woman is in the menopausal transition.`,
+chips:["FDA De Novo, 2018","Women aged 42–62","Validated on the SWAN study","Privacy-by-design reporting"],
+problem:`Menopause is defined retrospectively, after 12 consecutive months without a menstrual period, making it difficult to objectively determine where a woman is in the menopausal transition. Physicians caring for women aged 42–62 lack a reliable biochemical measure to help assess menopausal status, despite its relevance to preventive care decisions involving bone health, cardiovascular risk, and overall wellbeing.`,
+solution:`MenoCheck® is the commercial brand for Ansh Labs' picoAMH ELISA, an FDA-authorized, highly sensitive blood test that measures anti-Müllerian hormone (AMH) as an aid in determining menopausal status, alongside other clinical assessments. The product combines the laboratory test with a secure, provider-facing web application that generates PDF test reports for clinical interpretation. Designed with privacy by design, the application automatically purges patient data after report generation.`,
+role:`<p>Senior Data Science and Strategy Consultant, Ansh Labs (2018–2021).</p> Key responsibilities:<ul><li>Advised the Ansh Labs team on MenoCheck product strategy and contributed to the development of its analytics capabilities.</li><li>Led the data science initiatives across a portfolio of clinical decision-support SaaS products spanning fertility, menopause-onset prediction, early preeclampsia detection, and PCOS diagnosis.</li></ul>`,
+dec:[["Challenge: Balancing product usage tracking and analytics needs with stringent patient data privacy requirements",`How I addressed it: Supported a privacy-by-design approach in which patient data was automatically purged after PDF report generation. This meant sacrificing granular product telemetry to minimize patient data retention. Adoption measurement could instead rely on aggregate, consented, or clinic-level metrics.`],["Challenge: Determining how to deliver test results while ensuring they were interpreted within the appropriate clinical context.",`How I addressed it: Kept the reporting application provider-facing, positioning MenoCheck as a clinical decision-support tool rather than a direct-to-consumer diagnostic product. This ensured results were interpreted by healthcare professionals alongside other clinical assessments.`]],
+results:[`Achieved FDA De Novo marketing authorization in October 2018, establishing a regulatory pathway and special controls for this type of menopausal-status test`,`Authorized for use as an aid in determining menopausal status in women aged 42–62, with FDA review drawing on evidence from the longitudinal Study of Women's Health Across the Nation (SWAN)`,`Expanded U.S. clinical accessibility, when ARUP Laboratories, one of the largest national reference laboratories, added MenoCheck to its commercial test menu`,
+`Described by Ansh Labs as the first AMH test sensitive enough to quantify the declining AMH levels of the menopausal transition`,`Clinic-ready reporting designed around provider workflow and patient privacy`]},
+
+{id:"egoscue",name:"Egoscue Pain-Outcomes Platform",stage:"Launched",
+vp:`A digital platform transforming analog therapist workflows into data-driven, outcome-focused postural therapy.`,
+chips:["75% compliance gain, year one","70+ therapists","20+ franchise owners"],
+problem:`The Egoscue Method is a posture-focused exercise therapy that aims to relieve chronic pain and improve mobility by restoring whole-body alignment. However, therapists and franchise owners relied on analog workflows to track client information and progress, limiting their ability to consistently measure client outcomes, monitor operational performance, and understand which exercise recommendations were most effective.`,
+solution:`A pain and posture analytics platform built from the ground up. The platform standardizes daily therapist and client tracking through structured data capture, feeds Tableau dashboards for therapist performance monitoring and patient progress tracking, and lays the foundation for ML models to identify relationships between recommended exercises and postural issues.`,
+role:`<p>Principal Data Strategist (2021–2023). Led data strategy for the digital transformation of therapist and client tracking, partnering with the software development team, therapists, franchise owners, and executives to translate business and clinical needs into a data-driven product.</p> Key responsibilities:<ul><li>Defined the data strategy: Scoped the platform from the ground up, identifying data points for daily tracking while accounting for future analytics and data science requirements.</li><li>Drove product development: Created the product roadmap and translated requirements into specifications, working closely with the software team through development.</li><li>Led user-centric iteration: Gathered and incorporated feedback from therapists and franchise owners to refine the platform and improve usability.</li><li>Designed analytics and dashboards: Developed Tableau dashboards for internal therapist performance monitoring and therapist-facing patient progress tracking.</li><li>Developed ML models: Built machine learning models to identify relationships between recommended exercises and postural issues.</li><li>Drove adoption and change management: Simplified analytics concepts for 20+ franchise owners and 70+ therapists, and trained therapists to adopt the platform effectively.</li></ul>`,
+dec:[["Challenge: Therapist resistance to transitioning from traditional paper-based documentation to a digital platform.",`How I addressed it: Established clear objectives for digitization and communicated their value in simple, practical terms: standardizing pain and musculoskeletal function assessments, quantifying posture and pain improvements, measuring the impact of corrective exercises, and enabling data-driven insights and shared learning. This helped build buy-in, ease the transition, and drive platform adoption among therapists.`],["Challenge: Making analytics accessible and actionable for non-technical users without compromising the analytical needs of the business.",`How I addressed it: Designed intuitive, role-specific dashboards tailored to therapists and franchise owners, prioritizing usability and adoption over analytical complexity. Provided deeper performance analytics through separate dashboards for the internal executive team.`]],
+results:[`Improved therapist compliance by 75% within the first year.`,`Successfully transitioned 20+ franchise owners and 70+ therapists from analog to digital workflows.`,`Embedded dashboards into routine decision-making for both executives and therapists.`,`Drove adoption by delivering actionable, role-specific insights rather than dashboards that simply reported data.`,
+`Executives and therapists using the dashboards in routine decisions ${N("a quote or concrete example, if shareable")}`,`Therapists adopted a platform they could act on, not just a reporting tool ${N("one example")}`]},
+
+{id:"herheartco",name:"HerHeartCo Cardiovascular Health App",stage:"MVP",
+vp:`A digital-biomarker app that turns wearable data into earlier heart-risk insight for women in perimenopause and menopause.`,
+chips:[">$5M ARR opportunity identified","Pilot with weekly clinician office hours","HRV, glucose, sleep, and activity data"],
+problem:`Cardiovascular risk in women rises around perimenopause and menopause, yet midlife women have little visibility into early warning signs. The target users are midlife women who want to know what to monitor for heart health; the commercial buyers are ${N("B2B buyers, e.g., employers, health systems, or payers")}.`,
+solution:`A digital-biomarker SaaS platform that turns wearable data (HRV, glucose, sleep, and activity) into earlier heart-risk insight for women in perimenopause and beyond. The MVP was built from pilot insights and then taken back to pilot participants for another round of feedback.`,
+role:`<p>Head of Engineering (Jan–Aug 2024), then CTO and Board Member (Sep 2024–Aug 2025). I led product and technical direction for a women's cardiovascular health research initiative. Key responsibilities:</p><ul><li>Setting the product roadmap for the digital-biomarker SaaS platform</li><li>Co-designing the pilot study: participants wore Fitbits, followed a wellness protocol, and joined weekly clinician office hours</li><li>Designing surveys and interviews with the research team, and joining the pilot as a silent participant to learn what midlife women wanted to monitor</li><li>Translating those insights into an app, then taking the beta back to pilot participants for another round of feedback</li><li>Identifying a >$5M ARR opportunity through B2B and SaaS partnerships</li><li>Directing UX, engineering, and clinical teams to an MVP</li></ul>`,
+dec:[["Build first or observe first?",`We co-designed a pilot before designing the app. I observed as a silent participant to learn what midlife women wanted to monitor, trading speed to MVP for a product shaped by real behavior.`],["Ship the beta, or test it with pilot participants first?",`I took the beta back to pilot participants for another round of feedback before scaling. ${C("what changed because of that round")}`],["B2B partnerships or direct-to-consumer?",`I identified a >$5M ARR opportunity through B2B and SaaS partnerships rather than relying only on direct-to-consumer sales. ${C("the options you weighed and why")}`]],
+results:[`Identified a >$5M ARR opportunity through B2B and SaaS partnerships (an opportunity, not realized revenue)`,`Directed UX, engineering, and clinical teams to an MVP`,`Pilot size and engagement or retention change: ${N("numbers")}`,
+`Participant feedback from two rounds (pilot and beta) shaped the product ${N("one concrete example")}`,`Weekly clinician office hours kept clinical input in the loop during the pilot`]},
+
+{id:"impact",name:"IMPACT Labs Academy",stage:"Running; year one complete",
+vp:`An AI innovation studio where students build real AI projects, from idea to prototype to publication.`,
+chips:["5 cohorts","26 students","32 on the waitlist"],
+problem:`High school and college students learn about AI but rarely build with it, and many assume they need coding experience first. The learners are students; the payer is ${N("parent, student, or school")}.`,
+solution:`Two programs. InnovateX is a live small-cohort course (up to 8 students, no coding prerequisite) covering AI/ML, Python, prototyping, and entrepreneurship, with a digital certificate ($897 tuition). ScholarX is 1:1 research mentorship toward publication. The curriculum draws on Stanford Biodesign and the MIT Disciplined Entrepreneurship framework, plus my CONNECT-7 framework.`,
+role:`<p>Solo founder and program director (2025–present). I run the full product lifecycle myself. Key responsibilities:</p><ul><li>Market research and positioning</li><li>Curriculum design, drawing on Stanford Biodesign, MIT Disciplined Entrepreneurship, and my CONNECT-7 framework</li><li>Customer acquisition</li><li>Delivering InnovateX cohorts and ScholarX mentorship</li><li>Iterating on student feedback</li><li>Building with students, including an AP invoice-processing agent, and an in-house AI Python tutor agent in progress</li></ul>`,
+dec:[["Small cohorts or scale?",`I capped InnovateX cohorts at 8 students to keep delivery high-touch, trading revenue per cohort for project quality. ${C("your reasoning")}`],["Require coding, or teach it?",`InnovateX has no coding prerequisite and teaches Python inside the program, widening access at the cost of a more demanding curriculum. ${C("your reasoning")}`],["Sell a course, or a project outcome?",`I positioned the studio around students shipping their own AI projects and, through ScholarX, publishing research, rather than around course completion alone. ${C("your reasoning")}`]],
+results:[`5 cohorts, 26 students, and 32 on the waitlist in year one`,`Several student digital-health software projects`,`2 students submitted papers; 2 are preparing for competitions`,
+`Built an AP invoice-processing agent with a ScholarX student`,`In progress: an in-house AI Python tutor agent`]}
+];
+var g="",c="";
+var L=function(a){return "<ul>"+a.map(function(d){return "<li>"+d+"</li>"}).join("")+"</ul>"};
+var R=function(h,b){return '<div class="row"><h4>'+h+'</h4><div>'+b+'</div></div>'};
+P.forEach(function(p){
+g+='<div class="innov-card"><h3>'+p.name+'</h3><div class="prod-stage">'+p.stage+'</div><p>'+p.vp+'</p><div class="chips">'+p.chips.map(function(x){return '<span class="chip">'+x+'</span>'}).join("")+'</div><a class="prod-go" href="#'+p.id+'">Read the case study</a></div>';
+c+='<details id="'+p.id+'"><summary>'+p.name+'</summary><div class="cs">'+R("Problem statement","<p>"+p.problem+"</p>")+R("Solution","<p>"+p.solution+"</p>")+R("My role",p.role)+R("Key decisions and trade-offs",p.dec.map(function(d){return '<b class="q">'+d[0]+'</b><p>'+d[1]+'</p>'}).join(""))+R("Outcomes & Impact",L(p.results))+'</div></details>';
+});
+document.getElementById("prod-grid").innerHTML=g;document.getElementById("prod-cs").innerHTML=c;
+function op(){var h=location.hash;if(h.length>1){var d=document.getElementById(h.slice(1));if(d&&d.tagName=="DETAILS")d.open=true}}
+op();addEventListener("hashchange",op);
+})();
+</script>
+
+</body>
+</html>
